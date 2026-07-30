@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------
+# Kişisel planlama ve öğrenme dokümanları — remote'a GİTMEZ
+# ---------------------------------------------------------------
+# Bu dosyalar diskte durur, Claude okur, sohbette referans verilir;
+# sadece git takip etmez. ADR'ler de dahil: onlar da vitrin değil,
+# kendi hafızan için tutuluyor.
+/CLAUDE.md
+/docs/
+
+# ---------------------------------------------------------------
+# .NET
+# ---------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+project.lock.json
+project.fragment.lock.json
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.DotSettings.user
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Test / coverage
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.trx
+
+# ---------------------------------------------------------------
+# Secrets — asla commit edilmez
+# ---------------------------------------------------------------
+*.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+secrets.json
+
+# ---------------------------------------------------------------
+# Frontend (Next.js)
+# ---------------------------------------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------
+# Docker / altyapı yerel verisi
+# ---------------------------------------------------------------
+.docker-data/
+**/postgres-data/
+**/minio-data/
+
+# ---------------------------------------------------------------
+# İşletim sistemi
+# ---------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
