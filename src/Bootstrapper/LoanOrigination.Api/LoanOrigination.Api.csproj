@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Points at %APPDATA%\Microsoft\UserSecrets\<id>\secrets.json, outside the
+         repository. Set values with: dotnet user-secrets set "Key" "value" -->
+    <UserSecretsId>21dc58ea-e842-4040-b34c-b517e0d42e75</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,0 +1,16 @@
+# Line endings are decided by the repository, not by each developer's machine.
+# Without this, core.autocrlf differs per machine and files end up committed
+# with mixed endings, which turns every later edit into a whole-file diff.
+* text=auto eol=lf
+
+# Windows shells can fail on LF-only scripts.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Never touched by line ending conversion.
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.snk binary

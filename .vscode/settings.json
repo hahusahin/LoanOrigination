@@ -1,0 +1,15 @@
+{
+  // Formatting rules themselves live in .editorconfig; this file only says
+  // when the editor should apply them.
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+  "dotnet.defaultSolution": "LoanOrigination.slnx"
+}

@@ -33,6 +33,8 @@ project.fragment.lock.json
 !.vscode/extensions.json
 !.vscode/launch.json
 !.vscode/tasks.json
+# Shared editor behaviour (format on save) belongs to the repository.
+!.vscode/settings.json
 
 # Test / coverage
 [Tt]est[Rr]esult*/
