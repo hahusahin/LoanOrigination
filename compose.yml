@@ -1,0 +1,35 @@
+# Local development infrastructure.
+# The application itself runs on the host; only backing services live here.
+#
+#   docker compose up -d      start
+#   docker compose ps         status (wait for "healthy")
+#   docker compose down       stop, keep data
+#   docker compose down -v    stop, DELETE data
+name: loanorigination
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: loanorigination-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-loanorigination}
+      POSTGRES_USER: ${POSTGRES_USER:-loanorigination}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and fill in a password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-loanorigination} -d ${POSTGRES_DB:-loanorigination}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres-data:
