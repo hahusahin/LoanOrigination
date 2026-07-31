@@ -1,10 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <!-- Points at %APPDATA%\Microsoft\UserSecrets\<id>\secrets.json, outside the
          repository. Set values with: dotnet user-secrets set "Key" "value" -->
     <UserSecretsId>21dc58ea-e842-4040-b34c-b517e0d42e75</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+
+    <!-- Adds a Postgres probe to the health check support already in the framework. -->
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\LoanOrigination.Shared\LoanOrigination.Shared.csproj" />

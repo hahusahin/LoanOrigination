@@ -1,0 +1,89 @@
+{
+  "info": {
+    "_postman_id": "3f2a6c18-5b41-4d9e-9c07-2e1f8a0d4b73",
+    "name": "LoanOrigination",
+    "description": "Local API. Set the baseUrl variable if the port in Properties/launchSettings.json changes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5050",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Liveness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Runs no checks. Answers only whether the process can respond. A failure here means the container should be restarted."
+          },
+          "response": []
+        },
+        {
+          "name": "Readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health/ready",
+              "host": ["{{baseUrl}}"],
+              "path": ["health", "ready"]
+            },
+            "description": "Queries Postgres. Returns 503 when a dependency is down, which should take the instance out of the load balancer without restarting it. Try it with: docker compose stop postgres"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Correlation id",
+      "item": [
+        {
+          "name": "Without header - one is generated",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Look at the X-Correlation-Id response header: a new id was generated for this request."
+          },
+          "response": []
+        },
+        {
+          "name": "With header - the caller's id is kept",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Correlation-Id",
+                "value": "acme-bank-txn-777",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "The same id comes back in the response header and appears on the server log entry for this request."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
