@@ -2,6 +2,11 @@
   // Formatting rules themselves live in .editorconfig; this file only says
   // when the editor should apply them.
   "editor.formatOnSave": true,
+
+  // VS Code guesses indentation from the file it just opened, which overrides
+  // .editorconfig. The config is the rule; the file's current shape is not.
+  "editor.detectIndentation": false,
+
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"
   },

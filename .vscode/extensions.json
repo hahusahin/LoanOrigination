@@ -1,0 +1,6 @@
+{
+  // VS Code does not read .editorconfig on its own. This extension maps the
+  // core properties (indent_size, end_of_line, charset, ...) onto the editor,
+  // so format-on-save and `dotnet format` agree on the same rules.
+  "recommendations": ["editorconfig.editorconfig"]
+}
