@@ -6,4 +6,7 @@
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/LoanOrigination.Shared/LoanOrigination.Shared.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LoanOrigination.Api.IntegrationTests/LoanOrigination.Api.IntegrationTests.csproj" />
+  </Folder>
 </Solution>

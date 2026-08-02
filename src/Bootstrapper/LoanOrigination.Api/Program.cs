@@ -1,3 +1,4 @@
+using LoanOrigination.Api.Configuration;
 using LoanOrigination.Api.Middleware;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
@@ -10,9 +11,7 @@ builder.Services.AddSerilog((services, loggerConfiguration) => loggerConfigurati
     .ReadFrom.Services(services));
 
 // Fail at startup rather than on the first request.
-var postgresConnectionString = builder.Configuration.GetConnectionString("Postgres")
-    ?? throw new InvalidOperationException(
-        "Connection string 'Postgres' is missing. Set it with: dotnet user-secrets set \"ConnectionStrings:Postgres\" \"<value>\"");
+string postgresConnectionString = builder.Configuration.GetRequiredConnectionString("Postgres");
 
 // The "ready" tag keeps this check off the liveness endpoint below.
 builder.Services.AddHealthChecks()
