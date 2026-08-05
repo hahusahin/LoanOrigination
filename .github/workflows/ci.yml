@@ -60,10 +60,12 @@ jobs:
 
       # if: always() — the report is most useful precisely when the step above
       # failed, so it must not be skipped by the failure.
+      # if-no-files-found: error — a missing report means the reporter silently
+      # stopped writing, and a run with no evidence must not look green.
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-results
           path: TestResults/**/*.trx
-          if-no-files-found: warn
+          if-no-files-found: error
