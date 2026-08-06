@@ -13,7 +13,10 @@
     <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
   </ItemGroup>
 
+  <!-- The bootstrapper is the only project allowed to reference every module. -->
   <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Identity\LoanOrigination.Identity\LoanOrigination.Identity.csproj" />
+    <ProjectReference Include="..\..\Modules\Origination\LoanOrigination.Origination\LoanOrigination.Origination.csproj" />
     <ProjectReference Include="..\..\Shared\LoanOrigination.Shared\LoanOrigination.Shared.csproj" />
   </ItemGroup>
 

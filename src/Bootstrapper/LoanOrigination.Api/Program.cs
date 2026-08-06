@@ -1,5 +1,7 @@
 using LoanOrigination.Api.Configuration;
 using LoanOrigination.Api.Middleware;
+using LoanOrigination.Identity;
+using LoanOrigination.Origination;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 
@@ -16,6 +18,12 @@ string postgresConnectionString = builder.Configuration.GetRequiredConnectionStr
 // The "ready" tag keeps this check off the liveness endpoint below.
 builder.Services.AddHealthChecks()
     .AddNpgSql(postgresConnectionString, name: "postgres", tags: ["ready"]);
+
+// This file is the composition root: the one place the object graph is assembled.
+// Each module owns its own registrations and exposes a single entry point, so this
+// file stays a table of contents instead of growing into a list of every service.
+builder.Services.AddIdentityModule(builder.Configuration);
+builder.Services.AddOriginationModule(builder.Configuration);
 
 var app = builder.Build();
 
@@ -34,5 +42,10 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready"),
 });
+
+// The other half of the module contract: each module wires itself into the
+// request pipeline. Empty today, this is where module endpoints get mapped.
+app.UseIdentityModule();
+app.UseOriginationModule();
 
 app.Run();

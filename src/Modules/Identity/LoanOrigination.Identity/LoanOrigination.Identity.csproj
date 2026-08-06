@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A module is a plain class library, not a web SDK project: it is hosted by the
+    bootstrapper, it is not an application of its own. FrameworkReference hands it
+    the ASP.NET Core types without downloading anything - the shared framework is
+    already present wherever the host runs.
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!--
+    The shared kernel is the only project a module may reference. No module ever
+    references another module; ProjectReferenceTests enforces that.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\LoanOrigination.Shared\LoanOrigination.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
