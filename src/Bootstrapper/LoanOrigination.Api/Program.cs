@@ -3,6 +3,11 @@ using LoanOrigination.Api.Middleware;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 
+
+
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Serilog replaces the default logging providers; application code still uses ILogger<T>.
