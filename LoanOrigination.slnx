@@ -13,5 +13,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/LoanOrigination.Api.IntegrationTests/LoanOrigination.Api.IntegrationTests.csproj" />
     <Project Path="tests/LoanOrigination.ArchitectureTests/LoanOrigination.ArchitectureTests.csproj" />
+    <Project Path="tests/LoanOrigination.Shared.UnitTests/LoanOrigination.Shared.UnitTests.csproj" />
   </Folder>
 </Solution>
