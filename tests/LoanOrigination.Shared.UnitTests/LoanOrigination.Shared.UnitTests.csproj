@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LoanOrigination.Shared.UnitTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+  </ItemGroup>
+
+  <!--
+    The only reference this project has. These tests touch no database, no HTTP and
+    no clock, which is what lets the whole file run in milliseconds.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared\LoanOrigination.Shared\LoanOrigination.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
