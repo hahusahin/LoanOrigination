@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LoanOrigination.ArchitectureTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+  </ItemGroup>
+
+  <!--
+    This project references every module on purpose: it is the one place allowed to
+    see all of them at once, because its job is to check how they see each other.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Identity\LoanOrigination.Identity\LoanOrigination.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Origination\LoanOrigination.Origination\LoanOrigination.Origination.csproj" />
+  </ItemGroup>
+
+</Project>

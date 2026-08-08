@@ -3,10 +3,15 @@
   <Folder Name="/src/Bootstrapper/">
     <Project Path="src/Bootstrapper/LoanOrigination.Api/LoanOrigination.Api.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Identity/LoanOrigination.Identity/LoanOrigination.Identity.csproj" />
+    <Project Path="src/Modules/Origination/LoanOrigination.Origination/LoanOrigination.Origination.csproj" />
+  </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/LoanOrigination.Shared/LoanOrigination.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/LoanOrigination.Api.IntegrationTests/LoanOrigination.Api.IntegrationTests.csproj" />
+    <Project Path="tests/LoanOrigination.ArchitectureTests/LoanOrigination.ArchitectureTests.csproj" />
   </Folder>
 </Solution>
