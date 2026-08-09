@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LoanOrigination.Origination.UnitTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit.v3.mtp-v2" />
+
+    <!-- FakeTimeProvider: lets a test state what "now" is instead of asking the machine. -->
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+
+  <!--
+    The module under test. These tests touch no database and no clock, which is what
+    lets the whole project run in milliseconds.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Origination\LoanOrigination.Origination\LoanOrigination.Origination.csproj" />
+  </ItemGroup>
+
+</Project>

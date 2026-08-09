@@ -4,14 +4,14 @@ namespace LoanOrigination.Shared.Domain;
 /// Has an identity that outlives its state: a company that changed its trade name is
 /// still the same company. Equality follows the identity, never the fields.
 /// </summary>
-public abstract class Entity<TId>
+public abstract class Entity<TId> : IAuditable
     where TId : notnull
 {
     protected Entity(TId id) => Id = id;
 
     public TId Id { get; private set; }
 
-    // Filled in by an EF Core SaveChanges interceptor in 1.3, never by the domain.
+    // Filled in by an EF Core SaveChanges interceptor, never by the domain.
     public DateTimeOffset CreatedOn { get; set; }
 
     public string? CreatedBy { get; set; }

@@ -1,6 +1,10 @@
+using LoanOrigination.Origination.Data;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace LoanOrigination.Origination;
 
@@ -19,8 +23,22 @@ public static class OriginationModule
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Empty on purpose: the module has nothing to register yet. The DbContext
-        // arrives in 1.3, the handlers in 1.4.
+        // TryAdd, because the host or another module may have registered it already.
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<AuditableEntityInterceptor>();
+
+        services.AddDbContext<OriginationDbContext>((serviceProvider, options) => options
+            .UseNpgsql(
+                configuration.GetConnectionString("Postgres"),
+                npgsql => npgsql.MigrationsHistoryTable(
+                    // Each module keeps its migration history inside its own schema, so
+                    // the modules can be migrated independently and never read each
+                    // other's record of what has already run.
+                    HistoryRepository.DefaultTableName,
+                    OriginationDbContext.Schema))
+            .UseSnakeCaseNamingConvention()
+            .AddInterceptors(serviceProvider.GetRequiredService<AuditableEntityInterceptor>()));
+
         return services;
     }
 

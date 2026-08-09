@@ -15,12 +15,17 @@ namespace LoanOrigination.ArchitectureTests;
 /// that moment on it can no longer be changed freely.
 /// </summary>
 /// <remarks>
-/// Nothing else covers this: project files say nothing about accessibility. The
-/// rule runs against an empty set today - those folders hold no types yet - and
-/// starts biting with the first aggregate in 1.3.
+/// Nothing else covers this: project files say nothing about accessibility.
 /// </remarks>
 public sealed class ModuleEncapsulationTests
 {
+    /// <summary>
+    /// Migrations are generated, and the generator emits public classes. Nothing is
+    /// leaked by that - a Migration subclass carries no domain, only DDL - and the
+    /// alternative is editing every generated file by hand, forever.
+    /// </summary>
+    private const string GeneratedMigrations = ".Data.Migrations";
+
     [Fact]
     public void Origination_exposes_nothing_but_its_module_class_and_contracts() =>
         ModuleExposesNothingBelowItsRoot(Modules.Origination);
@@ -36,6 +41,8 @@ public sealed class ModuleEncapsulationTests
             .ResideInNamespaceStartingWith($"{module.RootNamespace}.")
             .And()
             .DoNotResideInNamespaceStartingWith($"{module.RootNamespace}.Contracts")
+            .And()
+            .DoNotResideInNamespaceStartingWith($"{module.RootNamespace}{GeneratedMigrations}")
             .Should()
             .NotBePublic()
             .GetResult();
