@@ -10,7 +10,7 @@ namespace LoanOrigination.Origination.Domain;
 internal sealed class NaceCode : ValueObject
 {
     private const int ClassDigits = 4;
-    private const int ActivityDigits = 6;
+    internal const int ActivityDigits = 6;
 
     public NaceCode(string value)
     {

@@ -4,6 +4,13 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+
+    <!-- BorrowerCompany -> borrower_companies, TenantId -> tenant_id -->
+    <PackageReference Include="EFCore.NamingConventions" />
+  </ItemGroup>
+
   <!--
     The one hole in the module wall, and it is deliberate. Everything here is
     internal so the compiler keeps the module closed; the unit tests still have to

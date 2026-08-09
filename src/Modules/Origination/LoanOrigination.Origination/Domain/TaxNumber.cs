@@ -9,7 +9,7 @@ namespace LoanOrigination.Origination.Domain;
 /// </summary>
 internal sealed class TaxNumber : ValueObject
 {
-    private const int Digits = 10;
+    internal const int Digits = 10;
 
     public TaxNumber(string value)
     {
