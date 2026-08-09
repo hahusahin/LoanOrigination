@@ -1,13 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--
-    A module is a plain class library, not a web SDK project: it is hosted by the
-    bootstrapper, it is not an application of its own. FrameworkReference hands it
-    the ASP.NET Core types without downloading anything - the shared framework is
-    already present wherever the host runs.
-  -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!--
+    The one hole in the module wall, and it is deliberate. Everything here is
+    internal so the compiler keeps the module closed; the unit tests still have to
+    reach the aggregate. Naming a single test assembly is narrower than making the
+    domain public, which would open it to every module at once.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="LoanOrigination.Origination.UnitTests" />
   </ItemGroup>
 
   <!--
