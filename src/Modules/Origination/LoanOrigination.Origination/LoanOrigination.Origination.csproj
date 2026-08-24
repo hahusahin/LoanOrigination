@@ -19,6 +19,7 @@
   -->
   <ItemGroup>
     <InternalsVisibleTo Include="LoanOrigination.Origination.UnitTests" />
+    <InternalsVisibleTo Include="LoanOrigination.Origination.IntegrationTests" />
   </ItemGroup>
 
   <!--
