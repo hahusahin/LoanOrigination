@@ -1,3 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!--
+    The shared kernel takes a dependency only on how objects are composed, never on how
+    they are stored: these two are what let the command pipeline live here and be turned
+    on by every module. EF Core was refused on the same test - it would push one module's
+    persistence choice onto all of them.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Scrutor" />
+  </ItemGroup>
+
 </Project>

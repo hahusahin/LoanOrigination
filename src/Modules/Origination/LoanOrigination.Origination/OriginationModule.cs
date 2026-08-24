@@ -1,4 +1,5 @@
 using LoanOrigination.Origination.Data;
+using LoanOrigination.Shared.Application;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -25,6 +26,10 @@ public static class OriginationModule
     {
         // TryAdd, because the host or another module may have registered it already.
         services.TryAddSingleton(TimeProvider.System);
+
+        // The module registers its own handlers; the dispatcher that finds them belongs
+        // to the host. Adding a slice means adding a file, never editing this method.
+        services.AddCommandHandlersFrom(typeof(OriginationModule).Assembly);
         services.AddSingleton<AuditableEntityInterceptor>();
 
         services.AddDbContext<OriginationDbContext>((serviceProvider, options) => options

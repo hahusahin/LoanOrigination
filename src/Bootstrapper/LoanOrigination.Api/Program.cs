@@ -1,7 +1,10 @@
 using LoanOrigination.Api.Configuration;
 using LoanOrigination.Api.Middleware;
+using LoanOrigination.Api.Multitenancy;
 using LoanOrigination.Identity;
 using LoanOrigination.Origination;
+using LoanOrigination.Shared.Application;
+using LoanOrigination.Shared.Multitenancy;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 
@@ -22,6 +25,15 @@ builder.Services.AddHealthChecks()
 // This file is the composition root: the one place the object graph is assembled.
 // Each module owns its own registrations and exposes a single entry point, so this
 // file stays a table of contents instead of growing into a list of every service.
+
+// Scoped, although today's answer is a constant: from 1.9 it is read per request out of
+// the caller's token
+builder.Services.AddScoped<ITenantContext, FixedTenantContext>();
+
+// One dispatcher for the whole application: every module's handlers are found through
+// it, and from 1.5 the decorators around it apply to all of them at once.
+builder.Services.AddCommandPipeline();
+
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddOriginationModule(builder.Configuration);
 
